@@ -4,10 +4,11 @@ const puerta={dos_dedos:['puerta','abrir','✌ Dos dedos'],palma_abierta:['puert
 const ventilador={palma_abierta:['ventilador','encender','✋ Palma abierta'],puno_cerrado:['ventilador','apagar','✊ Puño cerrado']};
 export const comandos={
  entrada:{...luz,...puerta},
- comedor:{...luz,...ventilador},
- bano:{...luz,pulgar_arriba:['extractor','encender','👍 Pulgar arriba'],pulgar_abajo:['extractor','apagar','👎 Pulgar abajo']},
+ comedor:{...luz,derecha:['cortinas','abrir','→ Mano a la derecha'],izquierda:['cortinas','cerrar','← Mano a la izquierda']},
+ bano:{...luz,palma_abierta:['extractor','encender','✋ Palma abierta'],puno_cerrado:['extractor','apagar','✊ Puño cerrado']},
  garaje:{...luz,...puerta},
- jardin:{...luz,pulgar_arriba:['fuente','encender','👍 Pulgar arriba'],pulgar_abajo:['fuente','apagar','👎 Pulgar abajo']},
+ jardin:{...luz,ok:['riego','encender','👌 Gesto OK'],puno_cerrado:['riego','apagar','✊ Puño cerrado']},
+ estudio:{...luz,pulgar_arriba:['computadora','encender','👍 Pulgar arriba'],pulgar_abajo:['computadora','apagar','👎 Pulgar abajo'],palma_abierta:['aire','encender','✋ Palma abierta'],puno_cerrado:['aire','apagar','✊ Puño cerrado']},
  sala:{...luz,pulgar_arriba:['televisor','encender','👍 Pulgar arriba'],pulgar_abajo:['televisor','apagar','👎 Pulgar abajo'],palma_abierta:['ventilador','encender','✋ Palma abierta'],puno_cerrado:['ventilador','apagar','✊ Puño cerrado']},
  cocina:{...luz,ok:['microondas','encender','👌 Gesto OK'],puno_cerrado:['microondas','apagar','✊ Puño cerrado'],dos_dedos:['puerta','abrir','✌ Dos dedos'],palma_abierta:['puerta','cerrar','✋ Palma abierta']},
  dormitorio:{...luz,derecha:['cortinas','abrir','→ Mano a la derecha'],izquierda:['cortinas','cerrar','← Mano a la izquierda'],pulgar_arriba:['ventilador','encender','👍 Pulgar arriba'],pulgar_abajo:['ventilador','apagar','👎 Pulgar abajo']}

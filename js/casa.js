@@ -1,12 +1,9 @@
 // Integrante 1: interfaz. El plano solo selecciona zonas; los controles ejecutan acciones.
 import {habitaciones,estado,contarActivos} from './dispositivos.js';
 import {comandos} from './comandos.js';
-import {planoSVG} from './plano.js';
-const glyphs={luz:'☀',televisor:'▣',ventilador:'✣',microondas:'▤',puerta:'▯',cortinas:'▥',extractor:'✣',fuente:'≋'};
+
+const glyphs={luz:'☀',televisor:'▣',ventilador:'✣',microondas:'▤',puerta:'▯',cortinas:'▥',extractor:'✣',riego:'≋',computadora:'▣',aire:'❄'};
 export function dibujarCasa(activo,seleccionar,ejecutar){
- const plan=document.querySelector('#floorplan');
- if(!plan.children.length){plan.innerHTML=planoSVG();for(const el of plan.querySelectorAll('[data-room]')){el.addEventListener('click',()=>seleccionar(el.dataset.room));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();seleccionar(el.dataset.room);}});}}
- for(const el of plan.querySelectorAll('[data-room]')){const id=el.dataset.room,room=estado[id];el.classList.toggle('selected',id===activo);el.setAttribute('aria-pressed',String(id===activo));el.classList.toggle('lit',room.luz);for(const item of el.querySelectorAll('[data-device]')){const d=item.dataset.device;item.classList.toggle(['puerta','cortinas'].includes(d)?'open':'on',room[d]);}el.querySelector('.room-status').textContent=`${Object.values(room).filter(Boolean).length}/${Object.keys(room).length}`;}
  document.querySelectorAll('nav [data-room]').forEach(b=>{b.classList.toggle('active',b.dataset.room===activo);b.setAttribute('aria-pressed',String(b.dataset.room===activo));});
  document.querySelector('#zone-select').value=activo;
  document.querySelector('#active-count').textContent=`${contarActivos()} / ${Object.values(estado).reduce((n,r)=>n+Object.keys(r).length,0)}`;

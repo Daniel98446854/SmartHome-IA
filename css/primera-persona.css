@@ -1,0 +1,157 @@
+@keyframes aparecerEscena {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.escena-1p {
+  display: none;
+}
+
+.escena-1p.activa {
+  display: block;
+  animation: aparecerEscena 0.28s ease;
+}
+
+.habitacion-svg .capa-penumbra {
+  opacity: 0.52;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.habitacion-svg.luz-encendida .capa-penumbra {
+  opacity: 0;
+}
+
+.habitacion-svg .capa-luz-activa {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.habitacion-svg.luz-encendida .capa-luz-activa {
+  opacity: 1;
+}
+
+.objeto-svg {
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.objeto-svg:hover {
+  filter: brightness(1.12);
+}
+
+.objeto-svg[data-estado="on"] .luminaria-centro {
+  fill: #fef08a;
+  filter: url(#glow-luz);
+}
+
+#sala-televisor .efecto-tv,
+#sala-televisor .texto-tv-on {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+#sala-televisor[data-estado="on"] .efecto-tv,
+#sala-televisor[data-estado="on"] .texto-tv-on {
+  opacity: 1;
+}
+
+#sala-televisor[data-estado="on"] .pantalla-tv-1p {
+  fill: #0284c7;
+}
+
+@keyframes girarAspas {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes oscilarAspas1P {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0.15); }
+  100% { transform: scaleX(1); }
+}
+
+.objeto-svg[data-estado="on"] .aspas-1p {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oscilarAspas1P 0.28s linear infinite;
+}
+
+.objeto-svg[data-estado="on"] .aspas-animadas {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girarAspas 0.55s linear infinite;
+}
+
+.objeto-svg[data-estado="on"] .led-ventilador {
+  fill: #22c55e;
+}
+
+.hoja-puerta-1p {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+}
+
+.objeto-svg[data-estado="on"] .hoja-puerta-1p {
+  transform: scaleX(0.18) skewY(-10deg);
+}
+
+.cortina-izq-1p {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+}
+
+.cortina-der-1p {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transition: transform 0.45s ease;
+}
+
+.objeto-svg[data-estado="on"] .cortina-izq-1p,
+.objeto-svg[data-estado="on"] .cortina-der-1p {
+  transform: scaleX(0.22);
+}
+
+#cocina-microondas[data-estado="on"] .cristal-micro {
+  fill: #fb923c;
+}
+
+#cocina-microondas[data-estado="on"] .plato-micro {
+  opacity: 1;
+}
+
+.cortina-porton-1p {
+  transform-box: fill-box;
+  transform-origin: top center;
+  transition: transform 0.5s ease;
+}
+
+#garaje-puerta[data-estado="on"] .cortina-porton-1p {
+  transform: scaleY(0.14);
+}
+
+.habitacion-svg .faros-auto {
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.habitacion-svg.porton-abierto .faros-auto {
+  opacity: 0.78;
+}
+
+@keyframes flujoAgua {
+  0% { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
+}
+
+#jardin-riego[data-estado="on"] .chorro-riego {
+  opacity: 0.95;
+  animation: flujoAgua 0.6s linear infinite;
+}
+
+
+#interior-svg{width:100%;height:auto;display:block;border-radius:9px} #estudio-computadora[data-estado="on"] .monitor-estudio{fill:#38bdf8} #estudio-aire[data-estado="on"] .aire-flujo{opacity:.85;animation:flujoAgua .8s linear infinite;stroke-dasharray:8 5} .objeto-svg:focus-visible{outline:none;filter:brightness(1.5)}

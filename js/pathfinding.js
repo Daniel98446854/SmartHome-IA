@@ -1,0 +1,10 @@
+// Grid: 9 rooms, walls and furniture are impassable; doors are two tiles wide.
+export const W=36,H=30,RW=12,RH=10,TILE=25;
+export const orden=['sala','comedor','cocina','dormitorio','bano','estudio','entrada','garaje','jardin'];
+// x,y,w,h in room-local tiles. Passage at x=5,6 and y=4,5 stays free.
+export const muebles={sala:[[2,2,7,2,'sofa'],[2,6,3,2,'mesa'],[9,6,2,2,'tv']],comedor:[[3,2,6,2,'mesa'],[3,6,6,2,'sillas']],cocina:[[2,2,8,2,'cocina'],[8,6,3,2,'isla']],dormitorio:[[2,2,6,2,'cama'],[2,6,3,2,'armario']],bano:[[2,2,3,2,'ducha'],[8,2,3,2,'lavabo'],[2,6,3,2,'wc']],estudio:[[2,2,8,2,'pc'],[2,6,3,2,'estante']],entrada:[[2,2,3,2,'consola'],[8,6,2,2,'planta']],garaje:[[2,2,3,2,'auto'],[8,6,3,2,'armario']],jardin:[[2,2,3,2,'arbol'],[8,2,3,2,'arbol'],[2,6,3,2,'riego']]};
+export const origins=Object.fromEntries(orden.map((r,i)=>[r,{x:(i%3)*RW,y:Math.floor(i/3)*RH}]));
+export const roomAt=(x,y)=>x>=0&&x<W&&y>=0&&y<H?orden[Math.floor(y/RH)*3+Math.floor(x/RW)]:null;
+export const goal=r=>({x:origins[r].x+6,y:origins[r].y+8});
+export function walkable(x,y){const r=roomAt(x,y);if(!r||!Number.isInteger(x)||!Number.isInteger(y))return false;const a=x%RW,b=y%RH;if(a===0||a===RW-1){if(![4,5].includes(b)||x===0||x===W-1)return false;}if(b===0||b===RH-1){if(![5,6].includes(a)||y===0||y===H-1)return false;}return !muebles[r].some(([u,v,w,h])=>a>=u&&a<u+w&&b>=v&&b<v+h);}
+export function findPath(start,end){if(!walkable(start.x,start.y)||!walkable(end.x,end.y))return [];const key=p=>`${p.x},${p.y}`,h=p=>Math.abs(p.x-end.x)+Math.abs(p.y-end.y),sk=key(start),open=[{...start,g:0,f:h(start)}],scores=new Map([[sk,0]]),prev=new Map();while(open.length){open.sort((a,b)=>a.f-b.f);const p=open.shift(),k=key(p);if(p.g!==scores.get(k))continue;if(k===key(end)){const route=[];let a=k;while(a!==sk){const [x,y]=a.split(',').map(Number);route.push({x,y});a=prev.get(a);}return route.reverse();}for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const n={x:p.x+dx,y:p.y+dy};if(!walkable(n.x,n.y))continue;const nk=key(n),g=p.g+1;if(g<(scores.get(nk)??Infinity)){scores.set(nk,g);prev.set(nk,k);open.push({...n,g,f:g+h(n)});}}}return [];}

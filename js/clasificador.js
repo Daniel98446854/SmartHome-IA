@@ -22,6 +22,6 @@ export function predecirGesto(mano){const x=prepararEntrada(mano);if(!modelo||!x
 // OK no pertenece a las cinco clases; los desplazamientos son temporales.
 export function resolverGesto({geometrico,prediccion,modo,ambiente}){
  if(modo!=='IA')return {gesto:geometrico,origen:'Gesto geométrico'};
- if(ambiente==='cocina'&&geometrico==='ok')return {gesto:'ok',origen:'Gesto geométrico'};
+ if(['cocina','jardin'].includes(ambiente)&&geometrico==='ok')return {gesto:'ok',origen:'Gesto geométrico'};
  return {gesto:prediccion?.aceptado?prediccion.gesto:null,origen:'IA · TensorFlow.js'};
 }
