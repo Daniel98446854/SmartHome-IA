@@ -1,0 +1,5 @@
+// Integrante 3: registro de acciones (durante la sesión actual).
+const registros=[];
+export function registrar(ambiente,dispositivo,accion,origen){registros.unshift({hora:new Date(),ambiente,dispositivo,accion,origen});if(registros.length>100)registros.pop();renderizarHistorial();}
+export function renderizarHistorial(){const list=document.querySelector('#history-list');list.replaceChildren();if(!registros.length){const p=document.createElement('p');p.className='empty';p.textContent='Todavía no hay acciones registradas.';list.append(p);return;}for(const r of registros){const row=document.createElement('div');row.className='history-row';const time=document.createElement('time');time.textContent=r.hora.toLocaleTimeString('es-PE');const desc=document.createElement('span');desc.textContent=`${r.ambiente} · ${r.dispositivo}: ${r.accion}`;const source=document.createElement('span');source.textContent=r.origen;row.append(time,desc,source);list.append(row);}}
+export function limpiarHistorial(){registros.length=0;renderizarHistorial();}
