@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrenamiento IA - SmartHome</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #1e1e1e; color: white; padding: 20px; }
+        .panel { background: #2d2d2d; padding: 20px; border-radius: 10px; max-width: 600px; margin: auto; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background: #28a745; color: white; font-weight: bold; margin-top: 10px; }
+        button:disabled { background: #555; cursor: not-allowed; }
+        #log { background: black; color: #00FF00; padding: 15px; height: 200px; overflow-y: scroll; font-family: monospace; margin-top: 20px; border-radius: 5px; }
+    </style>
+    <!-- Importamos TensorFlow.js y PapaParse (para leer el CSV) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+    <div class="panel">
+        <h2>🤖 Entrenador de IA (Integrante 4)</h2>
+        <p>Sube el archivo <b>datos_gestos.csv</b> que descargaste de la cámara.</p>
+        
+        <input type="file" id="csvFile" accept=".csv" /><br>
+        <button id="btnEntrenar" disabled onclick="entrenarModelo()">🧠 Entrenar Modelo</button>
+        <button id="btnDescargar" style="display:none; background:#007acc;" onclick="descargarModelo()">💾 Descargar Modelo</button>
+        
+        <div id="log">Esperando archivo CSV...</div>
+    </div>
+
+    <script>
+        let modeloGlobal = null;
+        const etiquetasUnicas = [];
+        let logDiv = document.getElementById("log");
+
+        function log(mensaje) {
+            logDiv.innerHTML += "<br>> " + mensaje;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        // 1. Leer el archivo CSV cuando el usuario lo sube
+        document.getElementById('csvFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            log("Leyendo archivo: " + file.name);
+            
+            Papa.parse(file, {
+                header: true,
+                complete: function(results) {
+                    log("Archivo leído. Filas encontradas: " + results.data.length);
+                    procesarDatos(results.data);
+                }
+            });
+        });
+
+        // Variables para guardar los datos procesados
+        let X_datos = [];
+        let Y_datos = [];
+
+        // 2. Procesar los datos y preparar TensorFlow
+        function procesarDatos(datos) {
+            const gestosSet = new Set();
+            
+            datos.forEach(fila => {
+                if (fila.gesto && fila.p0) {
+                    gestosSet.add(fila.gesto);
+                }
+            });
+
+            gestosSet.forEach(g => etiquetasUnicas.push(g));
+            log("Gesto detectados en el CSV: " + etiquetasUnicas.join(", "));
+
+            datos.forEach(fila => {
+                if (!fila.gesto || !fila.p0) return; // Ignorar filas vacías
+                
+                // Convertir los puntos a números
+                let puntos = [];
+                for (let i = 0; i < 63; i++) {
+                    puntos.push(parseFloat(fila["p" + i]));
+                }
+                X_datos.push(puntos);
+
+                // One-hot encoding para el gesto (ej: [1, 0, 0])
+                let etiquetaIndex = etiquetasUnicas.indexOf(fila.gesto);
+                let oneHot = new Array(etiquetasUnicas.length).fill(0);
+                oneHot[etiquetaIndex] = 1;
+                Y_datos.push(oneHot);
+            });
+
+            log("Datos listos para entrenar. Muestras: " + X_datos.length);
+            document.getElementById("btnEntrenar").disabled = false;
+        }
+
+        // 3. Entrenar la red neuronal
+        async function entrenarModelo() {
+            document.getElementById("btnEntrenar").disabled = true;
+            log("Iniciando entrenamiento...");
+
+            // Convertir a Tensores
+            const xs = tf.tensor2d(X_datos);
+            const ys = tf.tensor2d(Y_datos);
+
+            // Crear el modelo (Red Neuronal)
+            const modelo = tf.sequential();
+            modelo.add(tf.layers.dense({ inputShape: [63], units: 64, activation: 'relu' }));
+            modelo.add(tf.layers.dense({ units: 32, activation: 'relu' }));
+            modelo.add(tf.layers.dense({ units: etiquetasUnicas.length, activation: 'softmax' }));
+
+            modelo.compile({
+                optimizer: 'adam',
+                loss: 'categoricalCrossentropy',
+                metrics: ['accuracy']
+            });
+
+            // Entrenar
+            await modelo.fit(xs, ys, {
+                epochs: 50,
+                callbacks: {
+                    onEpochEnd: (epoch, logs) => {
+                        if (epoch % 10 === 0) {
+                            log(`Época ${epoch}: Precisión = ${(logs.acc * 100).toFixed(2)}%`);
+                        }
+                    }
+                }
+            });
+
+            log("¡Entrenamiento completado!");
+            modeloGlobal = modelo;
+            document.getElementById("btnDescargar").style.display = "inline-block";
+            document.getElementById("btnEntrenar").innerText = "✅ Modelo Entrenado";
+        }
+
+        // 4. Descargar el modelo
+        async function descargarModelo() {
+            if (!modeloGlobal) return;
+            log("Descargando modelo...");
+            await modeloGlobal.save('downloads://modelo-gestos');
+            log("Modelo descargado. Mueve los archivos a la carpeta 'modelos/modelo-gestos/'");
+        }
+    </script>
+</body>
+</html>
