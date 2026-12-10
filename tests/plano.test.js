@@ -1,15 +1,6 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import {planoSVG} from '../js/plano.js';
-import {habitaciones,estado,contarActivos,reiniciarDispositivos,cambiarDispositivo} from '../js/dispositivos.js';
-import {comandos,traducirComando} from '../js/comandos.js';
-test('el plano contiene las ocho zonas y sus 19 artefactos',()=>{
- const svg=planoSVG(); const zonas=[...svg.matchAll(/data-room="([^"]+)"/g)].map(m=>m[1]);
- assert.equal(zonas.length,8);assert.deepEqual(zonas.sort(),Object.keys(habitaciones).sort());
- assert.equal(Object.values(estado).reduce((n,r)=>n+Object.keys(r).length,0),19);
- for(const [id,r] of Object.entries(habitaciones)){const bloque=svg.split(`data-room="${id}"`)[1].split('data-room=')[0];for(const d of Object.keys(r.dispositivos))assert.ok(bloque.includes(`data-device="${d}"`),`${id}/${d}`);}
-});
-test('cada ambiente permite encender su luz sin cambiar los demás y tiene un mapa de comandos válido',()=>{
- for(const id of Object.keys(habitaciones)){reiniciarDispositivos();const c=traducirComando(id,'aplauso_1');assert.equal(c.ambiente,id);cambiarDispositivo(c.ambiente,c.dispositivo,c.accion);assert.equal(contarActivos(),1);assert.equal(estado[id].luz,true);for(const [d,a] of Object.values(comandos[id]))assert.ok(Object.hasOwn(estado[id],d),`${id}/${a}`);}
- reiniciarDispositivos();
-});
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {orden,goal,findPath,walkable,roomAt} from '../js/pathfinding.js';import {habitaciones,estado} from '../js/dispositivos.js';import {mapSVG} from '../js/mapa.js';import {potencia,crearMedidor} from '../js/energia.js';import {crearNavegacion} from '../js/navegacion.js';
+test('nueve zonas y 22 dispositivos con escenas e IDs',()=>{const svg=readFileSync(new URL('../escenas/interiores.svg',import.meta.url),'utf8');assert.equal(orden.length,9);assert.equal(Object.values(estado).reduce((n,r)=>n+Object.keys(r).length,0),22);for(const r of orden){assert.ok(mapSVG().includes(`data-room="${r}"`));assert.ok(svg.includes(`data-ambiente="${r}"`));for(const d of Object.keys(habitaciones[r].dispositivos))assert.ok(svg.includes(`id="${r}-${d}"`),`${r}-${d}`);}});
+test('A* conecta todas las habitaciones sin atravesar obstáculos',()=>{for(const a of orden)for(const b of orden){const start=goal(a),end=goal(b),route=findPath(start,end);assert.equal(walkable(start.x,start.y),true);if(a===b)continue;assert.ok(route.length);let prev=start;for(const p of route){assert.ok(walkable(p.x,p.y));assert.equal(Math.abs(p.x-prev.x)+Math.abs(p.y-prev.y),1);prev=p;}assert.deepEqual(prev,end);assert.equal(roomAt(end.x,end.y),b);}});
+test('paredes y muebles bloqueados',()=>{assert.equal(walkable(0,4),false);assert.equal(walkable(2,2),false);assert.equal(walkable(11,4),true);assert.equal(walkable(12,4),true);assert.equal(walkable(-1,4),false);});
+test('entrada confirmada y regreso conservan posición',()=>{let r,arrival;const nav=crearNavegacion({onChange:x=>r=x,onArrival:x=>arrival=x,onStatus:()=>{}});nav.start();nav.ask();assert.equal(arrival,'sala');assert.ok(nav.isPaused());nav.enter();assert.ok(nav.isInside());nav.exit();assert.equal(r,'sala');assert.equal(nav.isInside(),false);});
+test('energía integra potencia y tiempo',()=>{let t=0;const m=crearMedidor(()=>t);assert.equal(m.update(100),0);t=3600000;assert.equal(m.update(0),100);assert.equal(potencia({sala:{luz:true,televisor:true}}),100);});

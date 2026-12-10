@@ -1,0 +1,484 @@
+<svg id="interior-svg" viewBox="0 0 960 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="sombra-1p" x="-15%" y="-15%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#020617" flood-opacity="0.6"/>
+          </filter>
+          <filter id="glow-luz" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="10" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <radialGradient id="cono-luz-techo" cx="50%" cy="12%" r="74%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.62"/>
+            <stop offset="55%" stop-color="#fde047" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+          </radialGradient>
+
+          <linearGradient id="cielo-dia" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0284c7"/>
+            <stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+
+          <linearGradient id="cielo-jardin" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0369a1"/>
+            <stop offset="65%" stop-color="#7dd3fc"/>
+            <stop offset="100%" stop-color="#e0f2fe"/>
+          </linearGradient>
+
+          <linearGradient id="piso-madera-1p" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#78350f"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+
+          <linearGradient id="piso-ceramica-1p" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="100%" stop-color="#e2e8f0"/>
+          </linearGradient>
+
+          <linearGradient id="haz-tv-1p" x1="50%" y1="45%" x2="50%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+
+        <!-- =================================================================== -->
+        <!-- 01. ENTRADA / RECIBIDOR                                             -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-entrada" data-ambiente="entrada">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#273549"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#273549"/>
+          <rect x="170" y="115" width="620" height="300" fill="#334155"/>
+          <!-- Zócalo y piso con perspectiva -->
+          <rect x="170" y="405" width="620" height="10" fill="#1e293b"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="url(#piso-ceramica-1p)"/>
+          <line x1="480" y1="415" x2="480" y2="580" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="325" y1="415" x2="240" y2="580" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="635" y1="415" x2="720" y2="580" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="115" y1="468" x2="845" y2="468" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="60" y1="524" x2="900" y2="524" stroke="#94a3b8" stroke-width="1.2"/>
+
+          <!-- Tapete HOLA -->
+          <polygon points="395,465 565,465 595,530 365,530" fill="#78350f" stroke="#451a03" stroke-width="2" filter="url(#sombra-1p)"/>
+          <text x="480" y="505" text-anchor="middle" fill="#fef3c7" font-size="18" font-weight="800" letter-spacing="0.18em">HOLA</text>
+
+          <!-- Consola recibidor + lámpara de mesa + planta -->
+          <g filter="url(#sombra-1p)">
+            <rect x="215" y="295" width="135" height="120" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <line x1="282" y1="295" x2="282" y2="415" stroke="#451a03" stroke-width="1.5"/>
+            <circle cx="266" cy="355" r="4" fill="#eab308"/>
+            <circle cx="298" cy="355" r="4" fill="#eab308"/>
+            <rect x="208" y="287" width="149" height="12" rx="3" fill="#92400e"/>
+            <!-- Lámpara decorativa -->
+            <rect x="242" y="268" width="16" height="19" fill="#94a3b8"/>
+            <polygon points="228,268 272,268 262,242 238,242" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <!-- Cuadro pared -->
+            <rect x="248" y="155" width="72" height="90" rx="4" fill="#0f172a" stroke="#cbd5e1" stroke-width="3"/>
+            <rect x="255" y="162" width="58" height="76" fill="#0284c7"/>
+            <circle cx="284" cy="195" r="14" fill="#facc15"/>
+            <!-- Maceta derecha -->
+            <polygon points="665,355 725,355 715,415 675,415" fill="#c2410c"/>
+            <ellipse cx="695" cy="335" rx="28" ry="34" fill="#16a34a"/>
+            <ellipse cx="680" cy="342" rx="18" ry="24" fill="#22c55e"/>
+            <ellipse cx="710" cy="340" rx="16" ry="22" fill="#15803d"/>
+          </g>
+
+          <!-- ARTEFACTO: PUERTA PRINCIPAL -->
+          <g class="objeto-svg" id="entrada-puerta" data-estado="off" transform="translate(405, 165)">
+            <title>Puerta Principal (Dos dedos / Palma abierta)</title>
+            <rect x="0" y="0" width="150" height="250" fill="url(#cielo-dia)"/>
+            <rect x="0" y="185" width="150" height="65" fill="#15803d"/>
+            <circle cx="118" cy="52" r="18" fill="#fde047" opacity="0.85"/>
+            <rect x="-8" y="-8" width="166" height="258" fill="none" stroke="#f8fafc" stroke-width="8"/>
+            <g class="hoja-puerta-1p">
+              <rect x="0" y="0" width="150" height="250" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+              <rect x="20" y="22" width="110" height="85" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+              <rect x="20" y="130" width="110" height="95" rx="4" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+              <circle cx="130" cy="132" r="7" fill="#facc15" stroke="#78350f" stroke-width="1.5"/>
+              <rect x="125" y="102" width="10" height="16" rx="2" fill="#38bdf8"/>
+            </g>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="480,55 80,580 880,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="entrada-luz" data-estado="off" transform="translate(480, 55)">
+            <title>Luz Recibidor (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -32,12 Q 0,-18 32,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="14" r="10" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 02. SALA DE ESTAR                                                   -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-sala" data-ambiente="sala">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#1e293b"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#1e293b"/>
+          <rect x="170" y="115" width="620" height="300" fill="#293548"/>
+          <rect x="170" y="405" width="620" height="10" fill="#0f172a"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="url(#piso-madera-1p)"/>
+
+          <!-- Alfombra central -->
+          <polygon points="275,445 685,445 755,545 205,545" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <polygon points="295,456 665,456 725,534 235,534" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="10 6"/>
+
+          <!-- Sofá frontal + cojines + mesita -->
+          <g filter="url(#sombra-1p)">
+            <rect x="210" y="295" width="275" height="90" rx="14" fill="#1e3a8a" stroke="#172554" stroke-width="2"/>
+            <rect x="200" y="340" width="295" height="65" rx="10" fill="#2563eb" stroke="#172554" stroke-width="2"/>
+            <line x1="298" y1="340" x2="298" y2="405" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="396" y1="340" x2="396" y2="405" stroke="#1d4ed8" stroke-width="2"/>
+            <rect x="225" y="308" width="42" height="38" rx="8" fill="#f59e0b"/>
+            <rect x="425" y="308" width="42" height="38" rx="8" fill="#fb7185"/>
+            <!-- Mesita de centro -->
+            <polygon points="295,435 455,435 475,470 275,470" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+            <rect x="275" y="470" width="200" height="8" fill="#451a03"/>
+            <rect x="315" y="446" width="34" height="14" rx="2" fill="#f8fafc"/>
+            <circle cx="402" cy="453" r="7" fill="#38bdf8"/>
+          </g>
+
+          <!-- ARTEFACTO: TELEVISOR DE PARED -->
+          <g class="objeto-svg" id="sala-televisor" data-estado="off" transform="translate(535, 195)">
+            <title>Televisor Sala (Pulgar arriba / abajo)</title>
+            <rect x="-10" y="155" width="240" height="65" rx="5" fill="#451a03" stroke="#270e02" stroke-width="2" filter="url(#sombra-1p)"/>
+            <rect x="6" y="166" width="98" height="42" rx="3" fill="#78350f"/>
+            <rect x="116" y="166" width="98" height="42" rx="3" fill="#78350f"/>
+            <polygon points="10,120 210,120 270,290 -50,290" fill="url(#haz-tv-1p)" class="efecto-tv"/>
+            <rect x="0" y="0" width="220" height="128" rx="6" fill="#020617" stroke="#64748b" stroke-width="3" filter="url(#sombra-1p)"/>
+            <rect x="8" y="8" width="204" height="112" rx="3" fill="#0f172a" class="pantalla-tv-1p"/>
+            <g class="texto-tv-on" opacity="0">
+              <circle cx="58" cy="54" r="18" fill="#fde047" opacity="0.9"/>
+              <path d="M 92,82 L 132,42 L 165,72 L 195,48 L 195,95 L 92,95 Z" fill="#38bdf8" opacity="0.65"/>
+              <rect x="18" y="102" width="184" height="6" rx="3" fill="#f8fafc" opacity="0.75"/>
+            </g>
+          </g>
+
+          <!-- ARTEFACTO: VENTILADOR DE TECHO -->
+          <g class="objeto-svg" id="sala-ventilador" data-estado="off" transform="translate(340, 62)">
+            <title>Ventilador Sala (Palma abierta / Puño cerrado)</title>
+            <line x1="0" y1="-62" x2="0" y2="0" stroke="#64748b" stroke-width="4"/>
+            <g class="aspas-1p">
+              <ellipse cx="-68" cy="4" rx="65" ry="9" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+              <ellipse cx="68" cy="4" rx="65" ry="9" fill="#78350f" stroke="#451a03" stroke-width="1.5"/>
+              <ellipse cx="0" cy="10" rx="18" ry="12" fill="#92400e"/>
+            </g>
+            <rect x="-16" y="-6" width="32" height="16" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="0" cy="4" r="4" fill="#38bdf8" class="led-ventilador"/>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="620,55 150,580 960,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="sala-luz" data-estado="off" transform="translate(620, 55)">
+            <title>Luz Sala (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -34,12 Q 0,-18 34,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="14" r="11" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 03. COMEDOR                                                         -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-comedor" data-ambiente="comedor">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#273549"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#273549"/>
+          <rect x="170" y="115" width="620" height="300" fill="#334155"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="url(#piso-madera-1p)"/>
+
+          <!-- Ventanal / Mampara de fondo hacia jardín -->
+          <g transform="translate(270, 145)">
+            <rect x="0" y="0" width="420" height="235" fill="url(#cielo-jardin)" stroke="#0f172a" stroke-width="6"/>
+            <rect x="0" y="155" width="420" height="80" fill="#15803d"/>
+            <circle cx="85" cy="135" r="32" fill="#14532d"/>
+            <circle cx="345" cy="130" r="36" fill="#14532d"/>
+            <line x1="210" y1="0" x2="210" y2="235" stroke="#0f172a" stroke-width="5"/>
+
+            <g class="objeto-svg" id="comedor-cortinas" data-estado="off">
+              <title>Cortinas Mampara (Mano derecha / izquierda)</title>
+              <rect x="-12" y="-10" width="444" height="10" rx="4" fill="#38bdf8" stroke="#0284c7" stroke-width="1.5"/>
+              <rect x="0" y="0" width="210" height="235" fill="#0d9488" stroke="#115e59" stroke-width="2" class="cortina-izq-1p"/>
+              <rect x="210" y="0" width="210" height="235" fill="#0d9488" stroke="#115e59" stroke-width="2" class="cortina-der-1p"/>
+            </g>
+          </g>
+
+          <!-- Mesa comedor -->
+          <g filter="url(#sombra-1p)">
+            <rect x="330" y="315" width="55" height="75" rx="6" fill="#0f766e"/>
+            <rect x="452" y="315" width="55" height="75" rx="6" fill="#0f766e"/>
+            <rect x="575" y="315" width="55" height="75" rx="6" fill="#0f766e"/>
+            <polygon points="290,385 670,385 725,445 235,445" fill="#78350f" stroke="#451a03" stroke-width="2.5"/>
+            <polygon points="455,385 505,385 518,445 442,445" fill="#f8fafc" opacity="0.85"/>
+            <rect x="235" y="445" width="490" height="16" fill="#451a03"/>
+            <rect x="275" y="461" width="18" height="75" fill="#270e02"/>
+            <rect x="665" y="461" width="18" height="75" fill="#270e02"/>
+            <ellipse cx="480" cy="408" rx="28" ry="10" fill="#f8fafc"/>
+            <circle cx="472" cy="402" r="8" fill="#ef4444"/>
+            <circle cx="488" cy="402" r="8" fill="#facc15"/>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="480,55 100,580 860,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="comedor-luz" data-estado="off" transform="translate(480, 55)">
+            <title>Luz Comedor (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -38,14 Q 0,-18 38,14 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="16" r="11" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 04. COCINA                                                          -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-cocina" data-ambiente="cocina">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#273549"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#273549"/>
+          <rect x="170" y="115" width="620" height="300" fill="#334155"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="url(#piso-ceramica-1p)"/>
+
+          <g filter="url(#sombra-1p)">
+            <rect x="195" y="140" width="380" height="85" rx="4" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+            <line x1="320" y1="140" x2="320" y2="225" stroke="#1e293b" stroke-width="2"/>
+            <line x1="448" y1="140" x2="448" y2="225" stroke="#1e293b" stroke-width="2"/>
+            <rect x="195" y="305" width="405" height="110" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+            <rect x="190" y="295" width="415" height="12" rx="2" fill="#f8fafc"/>
+            <!-- Lavadero -->
+            <rect x="365" y="292" width="52" height="6" rx="2" fill="#94a3b8"/>
+            <path d="M 391,292 L 391,274 L 404,274" fill="none" stroke="#cbd5e1" stroke-width="3.5"/>
+            <!-- Hornillas -->
+            <rect x="230" y="290" width="95" height="8" fill="#0f172a"/>
+            <path d="M 245,290 L 252,272 L 303,272 L 310,290 Z" fill="#ef4444" opacity="0.75"/>
+          </g>
+
+          <!-- ARTEFACTO: MICROONDAS -->
+          <g class="objeto-svg" id="cocina-microondas" data-estado="off" transform="translate(435, 222)">
+            <title>Microondas Virtual (Gesto OK / Puño cerrado)</title>
+            <rect x="0" y="0" width="125" height="72" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" filter="url(#sombra-1p)"/>
+            <rect x="10" y="10" width="78" height="52" rx="4" fill="#020617" class="cristal-micro"/>
+            <ellipse cx="49" cy="48" rx="24" ry="6" fill="none" stroke="#fb923c" stroke-width="2" stroke-dasharray="6 3" opacity="0" class="plato-micro"/>
+            <rect x="96" y="12" width="20" height="48" rx="3" fill="#0f172a"/>
+            <circle cx="106" cy="24" r="3" fill="#22c55e"/>
+          </g>
+
+          <!-- ARTEFACTO: PUERTA COCINA -->
+          <g class="objeto-svg" id="cocina-puerta" data-estado="off" transform="translate(645, 175)">
+            <title>Puerta Cocina (Dos dedos / Palma abierta)</title>
+            <rect x="0" y="0" width="115" height="240" fill="#1e293b"/>
+            <rect x="-6" y="-6" width="127" height="246" fill="none" stroke="#cbd5e1" stroke-width="6"/>
+            <g class="hoja-puerta-1p">
+              <rect x="0" y="0" width="115" height="240" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+              <circle cx="98" cy="125" r="6" fill="#fef08a"/>
+            </g>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="480,55 100,580 860,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="cocina-luz" data-estado="off" transform="translate(480, 55)">
+            <title>Luz Cocina (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -34,12 Q 0,-18 34,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="14" r="11" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 05. DORMITORIO PRINCIPAL                                            -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-dormitorio" data-ambiente="dormitorio">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#273549"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#273549"/>
+          <rect x="170" y="115" width="620" height="300" fill="#312e81" opacity="0.55"/>
+          <rect x="170" y="115" width="620" height="300" fill="#334155" opacity="0.65"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="url(#piso-madera-1p)"/>
+
+          <g transform="translate(615, 155)">
+            <rect x="0" y="0" width="145" height="175" fill="url(#cielo-dia)" stroke="#0f172a" stroke-width="5"/>
+            <line x1="72" y1="0" x2="72" y2="175" stroke="#0f172a" stroke-width="4"/>
+            <g class="objeto-svg" id="dormitorio-cortinas" data-estado="off">
+              <title>Cortinas Dormitorio (Mano derecha / izquierda)</title>
+              <rect x="-8" y="-8" width="161" height="8" rx="3" fill="#38bdf8"/>
+              <rect x="0" y="0" width="72" height="175" fill="#f43f5e" stroke="#be123c" stroke-width="1.5" class="cortina-izq-1p"/>
+              <rect x="72" y="0" width="73" height="175" fill="#f43f5e" stroke="#be123c" stroke-width="1.5" class="cortina-der-1p"/>
+            </g>
+          </g>
+
+          <g filter="url(#sombra-1p)">
+            <rect x="215" y="345" width="58" height="70" rx="4" fill="#451a03"/>
+            <circle cx="244" cy="332" r="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="525" y="345" width="58" height="70" rx="4" fill="#451a03"/>
+            <circle cx="554" cy="332" r="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+            <rect x="285" y="255" width="230" height="110" rx="10" fill="#312e81" stroke="#1e1b4b" stroke-width="2"/>
+            <rect x="305" y="315" width="85" height="34" rx="10" fill="#f8fafc"/>
+            <rect x="410" y="315" width="85" height="34" rx="10" fill="#f8fafc"/>
+            <polygon points="285,355 515,355 555,485 245,485" fill="#6366f1" stroke="#4338ca" stroke-width="2"/>
+            <rect x="245" y="485" width="310" height="38" rx="6" fill="#312e81"/>
+          </g>
+
+          <g class="objeto-svg" id="dormitorio-ventilador" data-estado="off" transform="translate(360, 62)">
+            <title>Ventilador Dormitorio (Pulgar arriba / abajo)</title>
+            <line x1="0" y1="-62" x2="0" y2="0" stroke="#64748b" stroke-width="4"/>
+            <g class="aspas-1p">
+              <ellipse cx="-62" cy="4" rx="60" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+              <ellipse cx="62" cy="4" rx="60" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+            </g>
+            <rect x="-15" y="-6" width="30" height="15" rx="6" fill="#94a3b8"/>
+            <circle cx="0" cy="4" r="4" fill="#38bdf8" class="led-ventilador"/>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="600,55 120,580 920,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="dormitorio-luz" data-estado="off" transform="translate(600, 55)">
+            <title>Luz Dormitorio (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -34,12 Q 0,-18 34,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="14" r="11" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 06. BAÑO COMPLETO                                                   -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-bano" data-ambiente="bano">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#134e4a"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#134e4a"/>
+          <rect x="170" y="115" width="620" height="300" fill="#115e59"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="#99f6e4"/>
+
+          <g filter="url(#sombra-1p)">
+            <rect x="235" y="160" width="135" height="125" rx="12" fill="#bae6fd" stroke="#f8fafc" stroke-width="5"/>
+            <line x1="252" y1="175" x2="292" y2="255" stroke="#ffffff" stroke-width="3" opacity="0.65"/>
+            <rect x="225" y="310" width="155" height="105" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="285" y="292" width="35" height="18" rx="4" fill="#cbd5e1"/>
+          </g>
+
+          <g filter="url(#sombra-1p)" transform="translate(430, 325)">
+            <rect x="8" y="0" width="54" height="45" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <ellipse cx="35" cy="52" rx="30" ry="18" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+            <rect x="18" y="65" width="34" height="25" fill="#e2e8f0"/>
+          </g>
+
+          <g transform="translate(555, 155)">
+            <rect x="0" y="0" width="185" height="260" fill="#e0f2fe" opacity="0.35" stroke="#38bdf8" stroke-width="4"/>
+            <path d="M 140,0 L 140,35 L 115,48" fill="none" stroke="#cbd5e1" stroke-width="5"/>
+          </g>
+
+          <g class="objeto-svg" id="bano-extractor" data-estado="off" transform="translate(465, 165)">
+            <title>Extractor Baño (Palma abierta / Puño cerrado)</title>
+            <rect x="-32" y="-32" width="64" height="64" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="3" filter="url(#sombra-1p)"/>
+            <g class="aspas-animadas">
+              <rect x="-5" y="-22" width="10" height="44" rx="5" fill="#0284c7"/>
+              <rect x="-22" y="-5" width="44" height="10" rx="5" fill="#0284c7"/>
+            </g>
+            <circle cx="0" cy="0" r="6" fill="#334155"/>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="302,55 60,580 760,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="bano-luz" data-estado="off" transform="translate(302, 55)">
+            <title>Luz Baño (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -32,12 Q 0,-18 32,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="14" r="10" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 07. GARAJE                                                          -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-garaje" data-ambiente="garaje">
+          <polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/>
+          <polygon points="0,0 170,115 170,415 0,580" fill="#334155"/>
+          <polygon points="960,0 790,115 790,415 960,580" fill="#334155"/>
+          <rect x="170" y="115" width="620" height="300" fill="#475569"/>
+          <polygon points="170,415 790,415 960,580 0,580" fill="#64748b"/>
+          <line x1="330" y1="415" x2="215" y2="580" stroke="#facc15" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/>
+          <line x1="630" y1="415" x2="745" y2="580" stroke="#facc15" stroke-width="2" stroke-dasharray="10 8" opacity="0.65"/>
+
+          <g class="objeto-svg" id="garaje-puerta" data-estado="off" transform="translate(260, 145)">
+            <title>Portón Garaje (Dos dedos / Palma abierta)</title>
+            <rect x="0" y="0" width="440" height="270" fill="url(#cielo-dia)"/>
+            <rect x="0" y="210" width="440" height="60" fill="#334155"/>
+            <g class="cortina-porton-1p">
+              <rect x="0" y="0" width="440" height="270" fill="#f59e0b" stroke="#78350f" stroke-width="3"/>
+              <line x1="0" y1="54" x2="440" y2="54" stroke="#b45309" stroke-width="3"/>
+              <line x1="0" y1="108" x2="440" y2="108" stroke="#b45309" stroke-width="3"/>
+              <line x1="0" y1="162" x2="440" y2="162" stroke="#b45309" stroke-width="3"/>
+              <line x1="0" y1="216" x2="440" y2="216" stroke="#b45309" stroke-width="3"/>
+            </g>
+          </g>
+
+          <g filter="url(#sombra-1p)" transform="translate(345, 315)">
+            <polygon points="35,115 -30,245 95,245 75,115" fill="#fef08a" opacity="0" class="faros-auto"/>
+            <polygon points="195,115 175,245 300,245 235,115" fill="#fef08a" opacity="0" class="faros-auto"/>
+            <path d="M 45,45 L 75,5 L 195,5 L 225,45 L 250,65 L 250,125 L 20,125 L 20,65 Z" fill="#0284c7" stroke="#0369a1" stroke-width="2.5"/>
+            <polygon points="78,15 192,15 212,48 58,48" fill="#0f172a"/>
+            <rect x="30" y="115" width="38" height="26" rx="6" fill="#020617"/>
+            <rect x="202" y="115" width="38" height="26" rx="6" fill="#020617"/>
+            <rect x="32" y="82" width="36" height="16" rx="5" fill="#fef08a"/>
+            <rect x="202" y="82" width="36" height="16" rx="5" fill="#fef08a"/>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <polygon points="480,55 80,580 880,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="garaje-luz" data-estado="off" transform="translate(480, 55)">
+            <title>Luz Garaje (1 aplauso / 2 aplausos)</title>
+            <line x1="0" y1="-55" x2="0" y2="0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M -36,12 Q 0,-18 36,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="14" r="11" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+        <!-- =================================================================== -->
+        <!-- 08. JARDÍN TRASERO                                                  -->
+        <!-- =================================================================== -->
+        <g class="habitacion-svg escena-1p" id="hab-jardin" data-ambiente="jardin">
+          <rect x="0" y="0" width="960" height="350" fill="url(#cielo-jardin)"/>
+          <circle cx="710" cy="88" r="34" fill="#fef08a" opacity="0.85"/>
+          <rect x="0" y="350" width="960" height="230" fill="#15803d"/>
+          <polygon points="560,365 650,365 760,580 510,580" fill="#cbd5e1" opacity="0.65"/>
+          <polygon points="120,430 500,430 560,580 40,580" fill="#92400e" stroke="#451a03" stroke-width="2"/>
+
+          <g filter="url(#sombra-1p)">
+            <rect x="135" y="240" width="24" height="120" fill="#78350f"/>
+            <circle cx="147" cy="210" r="65" fill="#14532d"/>
+            <circle cx="125" cy="195" r="45" fill="#16a34a"/>
+            <rect x="785" y="230" width="26" height="130" fill="#78350f"/>
+            <circle cx="798" cy="195" r="70" fill="#14532d"/>
+            <circle cx="820" cy="185" r="48" fill="#22c55e"/>
+          </g>
+
+          <g class="objeto-svg" id="jardin-riego" data-estado="off" transform="translate(650, 445)">
+            <title>Riego Automático (Gesto OK / Puño cerrado)</title>
+            <path d="M 0,0 Q -65,-95 -125,-15" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="8 6" opacity="0" class="chorro-riego"/>
+            <path d="M 0,0 Q 65,-95 125,-15" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="8 6" opacity="0" class="chorro-riego"/>
+            <path d="M 0,0 Q 0,-120 0,-30" fill="none" stroke="#bae6fd" stroke-width="4" stroke-dasharray="6 6" opacity="0" class="chorro-riego"/>
+            <rect x="-12" y="-10" width="24" height="20" rx="4" fill="#0284c7" stroke="#f8fafc" stroke-width="2"/>
+          </g>
+
+          <rect x="0" y="0" width="960" height="580" fill="#020617" class="capa-penumbra"/>
+          <circle cx="480" cy="240" r="320" fill="url(#cono-luz-techo)" class="capa-luz-activa"/>
+
+          <g class="objeto-svg" id="jardin-luz" data-estado="off" transform="translate(480, 220)">
+            <title>Luces Jardín (1 aplauso / 2 aplausos)</title>
+            <rect x="-6" y="25" width="12" height="145" fill="#1e293b"/>
+            <polygon points="-24,25 24,25 18,-15 -18,-15" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+            <circle cx="0" cy="5" r="12" fill="#475569" class="luminaria-centro"/>
+          </g>
+        </g>
+
+      <g class="habitacion-svg escena-1p" data-ambiente="estudio" id="hab-estudio"><polygon points="0,0 960,0 790,115 170,115" fill="#1e293b"/><polygon points="0,0 170,115 170,415 0,580" fill="#273549"/><polygon points="960,0 790,115 790,415 960,580" fill="#273549"/><rect x="170" y="115" width="620" height="300" fill="#334155"/><polygon points="170,415 790,415 960,580 0,580" fill="url(#piso-madera-1p)"/><g filter="url(#sombra-1p)"><rect x="240" y="320" width="480" height="18" rx="6" fill="#92400e"/><rect x="265" y="338" width="22" height="90" fill="#451a03"/><rect x="675" y="338" width="22" height="90" fill="#451a03"/><rect x="425" y="395" width="110" height="90" rx="15" fill="#256b82"/><rect x="470" y="485" width="20" height="35" fill="#94a3b8"/><rect x="430" y="520" width="100" height="8" rx="4" fill="#94a3b8"/><rect x="200" y="155" width="80" height="148" rx="4" fill="#78350f"/><path d="M205 193 H275 M205 235 H275 M205 277 H275" stroke="#d6a677" stroke-width="5"/></g><g class="objeto-svg" id="estudio-computadora" data-estado="off"><rect x="370" y="195" width="220" height="120" rx="7" fill="#020617" stroke="#94a3b8" stroke-width="3"/><rect x="380" y="205" width="200" height="100" rx="4" class="monitor-estudio" fill="#111827"/><path d="M480 315 V328 H515" stroke="#94a3b8" stroke-width="6"/></g><g class="objeto-svg" id="estudio-aire" data-estado="off"><rect x="610" y="137" width="150" height="42" rx="8" fill="#e2e8f0"/><path d="M625 166 H745" stroke="#64748b" stroke-width="5"/><path class="aire-flujo" d="M635 180 Q620 205 635 235 M680 180 Q665 205 680 235 M725 180 Q710 205 725 235" fill="none" stroke="#7dd3fc" stroke-width="4" opacity="0"/></g><rect width="960" height="580" fill="#020617" class="capa-penumbra"/><polygon points="480,55 80,580 880,580" fill="url(#cono-luz-techo)" class="capa-luz-activa"/><g class="objeto-svg" id="estudio-luz" data-estado="off" transform="translate(480,55)"><line y1="-55" y2="0" stroke="#94a3b8" stroke-width="3"/><path d="M -34,12 Q 0,-18 34,12 Z" fill="#1e293b" stroke="#facc15" stroke-width="2"/><circle cy="14" r="11" fill="#475569" class="luminaria-centro"/></g></g></svg>

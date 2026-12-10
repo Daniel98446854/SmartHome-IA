@@ -21,8 +21,8 @@ export async function iniciarCamara(video,{canvas,onCommand,onStatus,getRoom,get
  if(modo!==modoPrevio){estable.reset();movimiento.reset();modoPrevio=modo;}
  const {gesto,origen}=resolverGesto({geometrico,prediccion:pred,modo,ambiente:actual});
  const palma=geometrico==='palma_abierta'||gesto==='palma_abierta';
- const swipe=movimiento.actualizar(1-mano[9].x,mano[9].y,t,actual==='dormitorio'&&palma);
- const statico=estable.actualizar(actual==='dormitorio'&&palma?null:gesto,t);const comando=swipe||statico;
+ const swipe=movimiento.actualizar(1-mano[9].x,mano[9].y,t,['dormitorio','comedor'].includes(actual)&&palma);
+ const statico=estable.actualizar(['dormitorio','comedor'].includes(actual)&&palma?null:gesto,t);const comando=swipe||statico;
  onPrediction(pred,etiquetas[pred?.gesto],modo,swipe?'Movimiento lateral':origen);
  onStatus(comando?'Comando reconocido.':gesto?'Mantén el gesto unos instantes.':pred?'Confianza insuficiente.':'Coloca la mano de frente.',manos.length,etiquetas[swipe||gesto]||'Gesto no identificado');if(comando)onCommand(comando,swipe?'Gesto · movimiento':origen);});
  await modelo.initialize();if(id!==generacion)return;
