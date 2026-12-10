@@ -1,0 +1,11 @@
+{
+  "etiquetas": [
+    "pulgar_arriba",
+    "pulgar_abajo",
+    "palma_abierta",
+    "puno_cerrado",
+    "dos_dedos"
+  ],
+  "entrada": "21 landmarks x,y,z originales de MediaPipe, sin espejo ni normalizaci\u00f3n adicional",
+  "umbral": 0.8
+}
