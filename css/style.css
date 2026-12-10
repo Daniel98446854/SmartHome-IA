@@ -1,0 +1,430 @@
+﻿* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: #020617;
+  color: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior */
+.topbar {
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  padding: 12px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #020617;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.brand h1 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.brand h1 span {
+  color: #38bdf8;
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.controles-superiores {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.selector-ambiente {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e293b;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  font-size: 0.85rem;
+}
+
+.selector-ambiente select {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-escena {
+  background: #1e293b;
+  color: #facc15;
+  border: 1px solid #facc15;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-escena:hover {
+  background: #facc15;
+  color: #0f172a;
+}
+
+.toast {
+  background: #0c4a6e;
+  border: 1px solid #38bdf8;
+  color: #e0f2fe;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* Layout principal */
+.dashboard {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+@media (max-width: 1080px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+}
+
+.maqueta-wrapper {
+  background: #0b1221;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#casa-svg {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  border-radius: 10px;
+}
+
+/* Estados visuales SVG */
+.piso-click {
+  cursor: pointer;
+}
+
+.habitacion-svg .capa-penumbra {
+  opacity: 0.48;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.habitacion-svg.luz-encendida .capa-penumbra {
+  opacity: 0;
+}
+
+.habitacion-svg .capa-luz-activa {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.habitacion-svg.luz-encendida .capa-luz-activa {
+  opacity: 1;
+}
+
+.habitacion-svg.activa .borde-titulo-zona {
+  stroke: #facc15;
+  stroke-width: 2.5;
+}
+
+.objeto-svg {
+  cursor: pointer;
+}
+
+.objeto-svg[data-estado="on"] .luminaria-centro {
+  fill: #fef08a;
+  filter: url(#glow-luz);
+}
+
+.objeto-svg[data-estado="on"] .luminaria-aro {
+  fill: #f59e0b;
+}
+
+/* Televisor */
+#sala-tv .efecto-tv {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+#sala-tv[data-estado="on"] .efecto-tv,
+#sala-tv[data-estado="on"] .brillo-pantalla-tv {
+  opacity: 1;
+}
+
+/* Ventiladores y extractor */
+@keyframes girarAspas {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.objeto-svg[data-estado="on"] .aspas-animadas {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girarAspas 0.55s linear infinite;
+}
+
+.objeto-svg[data-estado="on"] .led-ventilador {
+  fill: #22c55e;
+}
+
+/* Puertas */
+#entrada-puerta .hoja-puerta-anim,
+#cocina-puerta .hoja-puerta-anim {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+}
+
+#entrada-puerta[data-estado="on"] .hoja-puerta-anim,
+#cocina-puerta[data-estado="on"] .hoja-puerta-anim {
+  transform: rotate(-78deg);
+}
+
+/* Cortinas */
+#comedor-cortinas .cortina-izq-h,
+#comedor-cortinas .cortina-der-h,
+#dormitorio-cortinas .cortina-sup,
+#dormitorio-cortinas .cortina-inf {
+  transition: transform 0.45s ease;
+}
+
+#comedor-cortinas[data-estado="on"] .cortina-izq-h {
+  transform: scaleX(0.25);
+}
+
+#comedor-cortinas[data-estado="on"] .cortina-der-h {
+  transform: translateX(46px) scaleX(0.25);
+}
+
+#dormitorio-cortinas[data-estado="on"] .cortina-sup {
+  transform: scaleY(0.25);
+}
+
+#dormitorio-cortinas[data-estado="on"] .cortina-inf {
+  transform: translateY(58px) scaleY(0.25);
+}
+
+.habitacion-svg .rayo-ventana {
+  opacity: 0.12;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.habitacion-svg.cortinas-abiertas .rayo-ventana {
+  opacity: 0.92;
+}
+
+/* Microondas */
+#cocina-microondas[data-estado="on"] .cristal-micro {
+  fill: #fb923c;
+}
+
+#cocina-microondas[data-estado="on"] .plato-micro {
+  opacity: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: girarAspas 1.4s linear infinite;
+}
+
+/* Portón garaje */
+#garaje-porton .barra-porton {
+  transition: all 0.45s ease;
+}
+
+#garaje-porton[data-estado="on"] .barra-porton {
+  opacity: 0.25;
+  stroke-dasharray: 8 6;
+}
+
+.habitacion-svg .faros-auto {
+  transition: opacity 0.4s ease;
+}
+
+.habitacion-svg.porton-abierto .faros-auto {
+  opacity: 0.78;
+}
+
+/* Riego jardín */
+@keyframes pulsoRiego {
+  0% { transform: scale(0.7); opacity: 0.95; }
+  100% { transform: scale(1.25); opacity: 0.1; }
+}
+
+#jardin-riego[data-estado="on"] .onda-riego-1,
+#jardin-riego[data-estado="on"] .onda-riego-2 {
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulsoRiego 1.2s ease-out infinite;
+}
+
+/* Panel lateral */
+.panel-lateral {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-sensor {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-header h3 {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.chip-live {
+  background: #1e293b;
+  color: #38bdf8;
+  border: 1px solid #334155;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.guia-sub {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-bottom: 8px;
+}
+
+.indicaciones-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fila-indicacion {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 7px 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.fila-indicacion:hover {
+  border-color: #38bdf8;
+  background: #26354d;
+}
+
+.badge-estado {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #334155;
+  color: #cbd5e1;
+}
+
+.badge-estado.on {
+  background: #15803d;
+  color: #dcfce7;
+}
+
+.camara-box {
+  background: #020617;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+#canvas-manos {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sensor-status {
+  margin-top: 8px;
+  font-size: 0.78rem;
+  color: #bae6fd;
+  background: #1e293b;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.historial {
+  list-style: none;
+  max-height: 155px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.76rem;
+}
+
+.historial li {
+  background: #1e293b;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border-left: 3px solid #38bdf8;
+  color: #e2e8f0;
+}
